@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}My Lands{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3>My Lands</h3>
+        <a href="{% url 'farmers:land_create' %}" class="btn btn-primary">Add Land</a>
+    </div>
+    <div class="card-body">
+        {% if object_list %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Area</th>
+                        <th>Soil Type</th>
+                        <th>Location</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for land in object_list %}
+                        <tr>
+                            <td>{{ land.name }}</td>
+                            <td>{{ land.area }} acres</td>
+                            <td>{{ land.soil_type }}</td>
+                            <td>{{ land.location }}</td>
+                            <td>
+                                <a href="{% url 'farmers:land_update' land.pk %}" class="btn btn-sm btn-secondary">Edit</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No lands added yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Logout - Smart Agriculture{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-gradient-danger text-white text-center py-4">
+                    <h2 class="mb-0">
+                        <i class="fas fa-sign-out-alt me-2"></i>
+                        Sign Out
+                    </h2>
+                    <p class="mb-0 mt-2">Are you sure you want to sign out?</p>
+                </div>
+                <div class="card-body p-5 text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-user-circle fa-4x text-muted mb-3"></i>
+                        <p class="lead">You are about to sign out of your account.</p>
+                        <p class="text-muted">We'll miss you! Come back soon.</p>
+                    </div>
+
+                    <form method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-lg me-3">
+                            <i class="fas fa-sign-out-alt me-2"></i>Yes, Sign Out
+                        </button>
+                    </form>
+
+                    <a href="{% url 'dashboard:home' %}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+
+                    <div class="mt-4 pt-3 border-top">
+                        <p class="mb-0 text-muted small">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            Your session will be securely ended
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-danger {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-header {
+    border-bottom: none;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-secondary {
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+.lead {
+    font-size: 1.25rem;
+    font-weight: 300;
+}
+
+@media (max-width: 768px) {
+    .card-body {
+        padding: 2rem !important;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .btn.me-3 {
+        margin-right: 0 !important;
+    }
+}
+</style>
+{% endblock %}

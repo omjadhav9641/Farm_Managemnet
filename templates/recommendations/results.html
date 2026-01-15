@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+
+{% block title %}Recommendation Results - Smart Agriculture{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            <!-- Land and Soil Info -->
+            <div class="card shadow-lg border-0 rounded-lg mb-4">
+                <div class="card-header bg-gradient-info text-white py-3">
+                    <h4 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Analysis for {{ land.name }}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-map-marker-alt me-1"></i>Land Details</h6>
+                            <p class="mb-1"><strong>Area:</strong> {{ land.area }} acres</p>
+                            <p class="mb-1"><strong>Soil Type:</strong> {{ land.soil_type }}</p>
+                            <p class="mb-1"><strong>Location:</strong> {{ land.location }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-flask me-1"></i>Latest Soil Test ({{ soil_data.date_tested }})</h6>
+                            <p class="mb-1"><strong>pH Level:</strong> {{ soil_data.ph_level }}</p>
+                            <p class="mb-1"><strong>Nitrogen:</strong> {{ soil_data.nitrogen }} ppm</p>
+                            <p class="mb-1"><strong>Phosphorus:</strong> {{ soil_data.phosphorus }} ppm</p>
+                            <p class="mb-1"><strong>Potassium:</strong> {{ soil_data.potassium }} ppm</p>
+                            <p class="mb-1"><strong>Moisture:</strong> {{ soil_data.moisture }}%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fertilizer Recommendations -->
+            {% if fertilizer_recommendations %}
+            <div class="card shadow-lg border-0 rounded-lg mb-4">
+                <div class="card-header bg-gradient-primary text-white py-3">
+                    <h4 class="mb-0">
+                        <i class="fas fa-flask me-2"></i>
+                        Fertilizer Recommendations
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        These recommendations are based on soil test deficiencies and crop requirements.
+                        Apply fertilizers according to local agricultural guidelines.
+                    </div>
+
+                    <div class="row">
+                        {% for rec in fertilizer_recommendations %}
+                        <div class="col-lg-6 mb-3">
+                            <div class="card border-primary h-100">
+                                <div class="card-header bg-light">
+                                    <h6 class="mb-0">
+                                        <i class="fas fa-seedling me-1 text-success"></i>
+                                        {{ rec.crop.name }}
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row text-center">
+                                        <div class="col-4">
+                                            <div class="p-2 bg-light rounded">
+                                                <div class="fw-bold text-primary">{{ rec.nitrogen_recommended }}</div>
+                                                <small class="text-muted">N (kg/acre)</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-2 bg-light rounded">
+                                                <div class="fw-bold text-success">{{ rec.phosphorus_recommended }}</div>
+                                                <small class="text-muted">P (kg/acre)</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-2 bg-light rounded">
+                                                <div class="fw-bold text-warning">{{ rec.potassium_recommended }}</div>
+                                                <small class="text-muted">K (kg/acre)</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="mt-2 small text-muted">{{ rec.notes }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Crop Recommendations -->
+            {% if crop_recommendations %}
+            <div class="card shadow-lg border-0 rounded-lg mb-4">
+                <div class="card-header bg-gradient-success text-white py-3">
+                    <h4 class="mb-0">
+                        <i class="fas fa-seedling me-2"></i>
+                        Recommended Crops
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        These crops are recommended based on your soil conditions, pH level, nutrient availability, and current season.
+                    </div>
+
+                    <div class="row">
+                        {% for rec in crop_recommendations %}
+                        <div class="col-lg-6 mb-3">
+                            <div class="card border-success h-100">
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0">
+                                        <i class="fas fa-leaf me-1 text-success"></i>
+                                        {{ rec.crop.name }}
+                                    </h6>
+                                    <span class="badge bg-success">Score: {{ rec.score }}/10</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="mb-2"><strong>Season:</strong>
+                                        <span class="badge bg-{% if rec.crop.season == 'kharif' %}primary{% elif rec.crop.season == 'rabi' %}info{% else %}secondary{% endif %}">
+                                            {{ rec.crop.season|title }}
+                                        </span>
+                                    </p>
+                                    <p class="mb-2"><strong>Optimal pH:</strong> {{ rec.crop.optimal_ph_min }} - {{ rec.crop.optimal_ph_max }}</p>
+                                    <p class="mb-2"><strong>Requirements (kg/acre):</strong></p>
+                                    <ul class="list-unstyled small mb-2">
+                                        <li><i class="fas fa-circle text-primary me-1"></i>N: {{ rec.crop.nitrogen_requirement }}</li>
+                                        <li><i class="fas fa-circle text-success me-1"></i>P: {{ rec.crop.phosphorus_requirement }}</li>
+                                        <li><i class="fas fa-circle text-warning me-1"></i>K: {{ rec.crop.potassium_requirement }}</li>
+                                    </ul>
+                                    <p class="small text-muted"><strong>Why recommended:</strong> {{ rec.reason }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- No Recommendations -->
+            {% if not fertilizer_recommendations and not crop_recommendations %}
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                    <h5>No Recommendations Available</h5>
+                    <p class="text-muted">Your soil conditions appear optimal for most crops, or more soil test data may be needed.</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-4">
+                <a href="{% url 'recommendations:home' %}" class="btn btn-secondary me-2">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Recommendations
+                </a>
+                <a href="{% url 'recommendations:report' %}?land={{ land.id }}" class="btn btn-info me-2">
+                    <i class="fas fa-file-pdf me-1"></i>Download Soil Report
+                </a>
+                <a href="{% url 'soil:create' %}?land={{ land.id }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-1"></i>Add More Soil Data
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.bg-gradient-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-header {
+    border-bottom: none;
+}
+
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+.badge {
+    font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1.5rem !important;
+    }
+}
+</style>
+{% endblock %}

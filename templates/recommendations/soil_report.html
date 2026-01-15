@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Health & Crop Recommendation Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1in;
+        }
+        body {
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            font-size: 12pt;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            page-break-after: avoid;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo-section h1 {
+            margin: 0;
+            color: #2E8B57;
+            font-size: 2em;
+        }
+        .subtitle {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .title-section h2 {
+            margin: 0 0 15px 0;
+            color: #2E8B57;
+            font-size: 1.5em;
+        }
+        .report-meta p {
+            margin: 3px 0;
+            font-size: 0.9em;
+        }
+        @media print {
+            body { font-size: 11pt; }
+            .crop-card, .fertilizer-card {
+                page-break-inside: avoid;
+                border: 1px solid #ccc;
+                margin-bottom: 10px;
+            }
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .status-optimal {
+            color: green;
+        }
+        .status-medium {
+            color: orange;
+        }
+        .status-low, .status-high {
+            color: red;
+        }
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        .section h2 {
+            color: #2E8B57;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .footer {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 40px;
+        }
+        .crop-grid {
+            display: block;
+            margin-top: 20px;
+        }
+        .crop-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+        }
+        .crop-card h4 {
+            margin: 0 0 10px 0;
+            color: #2E8B57;
+        }
+        .season {
+            margin: 5px 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .reasons {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+        }
+        .reasons li {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        .fertilizer-grid {
+            display: block;
+            margin-top: 20px;
+        }
+        .fertilizer-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f0f8f0;
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+        }
+        .fertilizer-card h5 {
+            margin: 0 0 10px 0;
+            color: #2E8B57;
+        }
+        .dosage {
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #555;
+            margin: 5px 0 0 0;
+            line-height: 1.4;
+        }
+        .advisory-list, .tips-list {
+            padding-left: 20px;
+        }
+        .advisory-list li, .tips-list li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .summary-content p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>🌱 SmartAgri</h1>
+                <p class="subtitle">Smart Agriculture Farm Management System</p>
+            </div>
+            <div class="title-section">
+                <h2>Soil Health & Crop Recommendation Report</h2>
+                <div class="report-meta">
+                    <p><strong>Report Date:</strong> {{ report_date }}</p>
+                    <p><strong>Farmer ID:</strong> {{ farmer_id }}</p>
+                    <p><strong>Farm ID:</strong> {{ farm_id }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Soil Parameter Analysis</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Observed Value</th>
+                    <th>Ideal Range</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>pH</td>
+                    <td>{{ soil.ph }}</td>
+                    <td>{{ ideal_ranges.ph }}</td>
+                    <td class="status-{{ soil.status.ph|lower }}">{{ soil.status.ph }}</td>
+                </tr>
+                <tr>
+                    <td>Nitrogen (N) kg/ha</td>
+                    <td>{{ soil.n }}</td>
+                    <td>{{ ideal_ranges.n }}</td>
+                    <td class="status-{{ soil.status.n|lower }}">{{ soil.status.n }}</td>
+                </tr>
+                <tr>
+                    <td>Phosphorus (P) kg/ha</td>
+                    <td>{{ soil.p }}</td>
+                    <td>{{ ideal_ranges.p }}</td>
+                    <td class="status-{{ soil.status.p|lower }}">{{ soil.status.p }}</td>
+                </tr>
+                <tr>
+                    <td>Potassium (K) kg/ha</td>
+                    <td>{{ soil.k }}</td>
+                    <td>{{ ideal_ranges.k }}</td>
+                    <td class="status-{{ soil.status.k|lower }}">{{ soil.status.k }}</td>
+                </tr>
+                <tr>
+                    <td>Organic Carbon %</td>
+                    <td>{{ soil.organic_carbon }}</td>
+                    <td>{{ ideal_ranges.organic_carbon }}</td>
+                    <td class="status-{{ soil.status.organic_carbon|lower }}">{{ soil.status.organic_carbon }}</td>
+                </tr>
+                <tr>
+                    <td>Moisture %</td>
+                    <td>{{ soil.moisture }}</td>
+                    <td>{{ ideal_ranges.moisture }}</td>
+                    <td class="status-{{ soil.status.moisture|lower }}">{{ soil.status.moisture }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Soil Health Summary</h2>
+        <div class="summary-content">
+            {% for line in soil_health_summary %}
+            <p>{{ line }}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Crop Recommendation</h2>
+        {% if recommended_crops %}
+        <div class="crop-grid">
+            {% for crop in recommended_crops %}
+            <div class="crop-card">
+                <h4>{{ crop.name }}</h4>
+                {% if crop.season %}
+                <p class="season"><strong>Season:</strong> {{ crop.season|title }}</p>
+                {% endif %}
+                <ul class="reasons">
+                    {% for reason in crop.reasons %}
+                    <li>{{ reason }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>Based on current soil conditions, consider consulting with local agricultural experts for crop selection. Soil amendments may be needed before planting to optimize conditions for better crop performance.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Fertilizer Recommendation</h2>
+        {% if fertilizer %}
+        <div class="fertilizer-grid">
+            {% for fert in fertilizer %}
+            <div class="fertilizer-card">
+                <h5>{{ fert.type }}</h5>
+                <p class="dosage"><strong>{{ fert.amount_kg_per_ha }} kg/ha</strong></p>
+                <p class="note">{{ fert.note }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No specific fertilizer recommendation at this time. Monitor soil nutrients regularly.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Advisory / Recommendations</h2>
+        <ul class="advisory-list">
+            {% for advisory in advisory %}
+            <li>{{ advisory }}</li>
+            {% endfor %}
+        </ul>
+        {% if yield_tips %}
+        <h3>Yield Improvement Tips</h3>
+        <ul class="tips-list">
+            {% for tip in yield_tips %}
+            <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        <p>This report is generated by the Smart Agriculture Farm Management System. For further assistance, contact your local agricultural extension office.</p>
+    </div>
+</body>
+</html>

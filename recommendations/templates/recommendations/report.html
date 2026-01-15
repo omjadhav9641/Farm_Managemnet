@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    body{font-family: Arial, sans-serif; margin:20px; color:#222}
+    .header{display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0;font-size:20px}
+    .meta{font-size:12px;color:#444}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{border:1px solid #ddd;padding:8px;text-align:left}
+    th{background:#f3f3f3}
+    .status-Optimal{background:#dff0d8}
+    .status-Medium{background:#fcf8e3}
+    .status-Low{background:#f2dede}
+    .status-High{background:#fbead0}
+    .section{margin-top:18px}
+    .badge{background:#eee;padding:6px 8px;border-radius:4px;font-size:12px}
+    ul{margin:6px 0 6px 18px}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>{{ title }}</h1>
+      <div class="meta">Date: {{ date }} &nbsp; | &nbsp; Farmer ID: {{ farmer_id }} &nbsp; | &nbsp; Farm ID: {{ farm_id }}</div>
+    </div>
+    <div class="badge">Laboratory Report</div>
+  </div>
+
+  <div class="section">
+    <h3>Soil Parameter Analysis</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Observed Value</th>
+          <th>Ideal Range</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in analysis_table %}
+        <tr class="status-{{ r.status }}">
+          <td>{{ r.parameter }}</td>
+          <td>{{ r.observed }}</td>
+          <td>{{ r.ideal_range }}</td>
+          <td>{{ r.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h3>Soil Health Summary</h3>
+    {% for line in summary_lines %}
+      <p>{{ line }}</p>
+    {% endfor %}
+  </div>
+
+  <div class="section">
+    <h3>Crop Recommendations</h3>
+    {% if crop_blocks %}
+      {% for c in crop_blocks %}
+        <div style="margin-bottom:10px">
+          <strong>{{ c.name }}</strong> &nbsp; <span style="color:#555">(Season: {{ c.season }})</span>
+          <div style="margin-top:6px">
+            <em>Why suitable:</em>
+            <ul>
+              {% for reason in c.why %}
+                <li>{{ reason }}</li>
+              {% endfor %}
+            </ul>
+            {% if c.season_note %}<div><small>{{ c.season_note }}</small></div>{% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No crop recommendations available.</p>
+    {% endif %}
+  </div>
+
+  <div class="section">
+    <h3>Fertilizer Recommendations</h3>
+    {% if fertilizer_recommendations %}
+      <table>
+        <thead>
+          <tr><th>Fertilizer</th><th>Suggested Amount (kg/ha)</th><th>Remarks</th></tr>
+        </thead>
+        <tbody>
+          {% for f in fertilizer_recommendations %}
+            <tr>
+              <td>{{ f.type }}</td>
+              <td>{{ f.amount_kg_per_ha }}</td>
+              <td>{{ f.note }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No fertilizer suggestions required based on current soil values.</p>
+    {% endif %}
+  </div>
+
+  <div class="section">
+    <h3>Advisory / Remarks</h3>
+    <ul>
+      {% for a in advisories %}
+        <li>{{ a }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div style="margin-top:18px;font-size:12px;color:#666">
+    <strong>Notes:</strong> This report is a data-driven advisory based on the provided soil test values. Field validation and local expert consultation are recommended before adjusting major management practices.
+  </div>
+</body>
+</html>

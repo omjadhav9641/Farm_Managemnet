@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+
+{% block title %}Smart Recommendations - Smart Agriculture{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-gradient-success text-white text-center py-4">
+                    <h2 class="mb-0">
+                        <i class="fas fa-brain me-2"></i>
+                        Smart Recommendations
+                    </h2>
+                    <p class="mb-0 mt-2">Get personalized recommendations for your farm</p>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-seedling fa-4x text-success mb-3"></i>
+                                <h4>Crop Recommendations</h4>
+                                <p class="text-muted">Get suitable crop suggestions based on your soil conditions and current season.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-flask fa-4x text-primary mb-3"></i>
+                                <h4>Fertilizer Recommendations</h4>
+                                <p class="text-muted">Receive precise fertilizer recommendations based on soil test results.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h4 class="text-center mb-4">
+                        <i class="fas fa-map-marked-alt me-2"></i>
+                        Select Your Land Parcel
+                    </h4>
+
+                    {% if lands %}
+                        <form method="get" action="{% url 'recommendations:generate' %}">
+                            <div class="row justify-content-center">
+                                <div class="col-md-8">
+                                    <div class="mb-3">
+                                        <label for="land" class="form-label fw-bold">
+                                            <i class="fas fa-map-marker-alt me-1"></i>Choose Land Parcel
+                                        </label>
+                                        <select name="land" id="land" class="form-select form-select-lg" required>
+                                            <option value="">Select a land parcel...</option>
+                                            {% for land in lands %}
+                                                <option value="{{ land.id }}">
+                                                    {{ land.name }} - {{ land.area }} acres ({{ land.soil_type }})
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fas fa-search me-2"></i>
+                                            Get Recommendations
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+
+                        <form method="get" action="{% url 'recommendations:report' %}" id="reportForm">
+                            <div class="row justify-content-center">
+                                <div class="col-md-8">
+                                    <h5 class="text-center mb-3">
+                                        <i class="fas fa-file-alt me-2"></i>
+                                        Generate Professional Soil Report
+                                    </h5>
+                                    <div class="mb-3">
+                                        <label for="report_land" class="form-label fw-bold">
+                                            <i class="fas fa-map-marker-alt me-1"></i>Select Land for Report
+                                        </label>
+                                        <select name="land" id="report_land" class="form-select form-select-lg" required>
+                                            <option value="">Choose land parcel...</option>
+                                            {% for land in lands %}
+                                                <option value="{{ land.id }}">
+                                                    {{ land.name }} - {{ land.area }} acres ({{ land.soil_type }})
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-info btn-lg">
+                                            <i class="fas fa-download me-2"></i>
+                                            Download Soil Health Report
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                                </div>
+                            </div>
+                        </form>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-exclamation-triangle fa-4x text-warning mb-3"></i>
+                            <h5>No Land Parcels Found</h5>
+                            <p class="text-muted mb-4">You need to add land details before getting recommendations.</p>
+                            <a href="{% url 'farmers:land_create' %}" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Add Land Parcel
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    <div class="row mt-5">
+                        <div class="col-md-4">
+                            <div class="card border-success">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-list-ul fa-2x text-success mb-2"></i>
+                                    <h6>View Saved Recommendations</h6>
+                                    <a href="{% url 'recommendations:crop_list' %}" class="btn btn-outline-success btn-sm">
+                                        Crop Recommendations
+                                    </a>
+                                    <a href="{% url 'recommendations:fertilizer_list' %}" class="btn btn-outline-primary btn-sm ms-2">
+                                        Fertilizer Recommendations
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-info">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-chart-line fa-2x text-info mb-2"></i>
+                                    <h6>Soil Analysis Required</h6>
+                                    <p class="small text-muted mb-2">Recommendations are based on recent soil test data</p>
+                                    <a href="{% url 'soil:list' %}" class="btn btn-outline-info btn-sm">
+                                        View Soil Data
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-warning">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-file-pdf fa-2x text-warning mb-2"></i>
+                                    <h6>Professional Reports</h6>
+                                    <p class="small text-muted mb-2">Generate detailed soil health reports</p>
+                                    <button class="btn btn-outline-warning btn-sm" onclick="scrollToReport()">
+                                        Generate Report
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-header {
+    border-bottom: none;
+}
+
+.form-select {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+}
+
+@media (max-width: 768px) {
+    .card-body {
+        padding: 2rem !important;
+    }
+}
+</style>
+
+<script>
+function scrollToReport() {
+    document.getElementById('reportForm').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('report_land').focus();
+}
+
+// Sync land selection between forms
+document.getElementById('land').addEventListener('change', function() {
+    document.getElementById('report_land').value = this.value;
+});
+
+document.getElementById('report_land').addEventListener('change', function() {
+    document.getElementById('land').value = this.value;
+});
+</script>
+{% endblock %}

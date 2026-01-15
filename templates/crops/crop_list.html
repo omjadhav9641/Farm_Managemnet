@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Crops{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-center mb-5">Crop Catalog</h1>
+    {% if object_list %}
+        <div class="row">
+            {% for crop in object_list %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ crop.display_image }}" class="card-img-top crop-image" alt="{{ crop.name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ crop.name }}</h5>
+                            <p class="card-text">{{ crop.description|truncatechars:100 }}</p>
+                            <p><strong>Season:</strong> {{ crop.get_season_display }}</p>
+                            <a href="{% url 'crops:detail' crop.pk %}" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center">No crops available.</p>
+    {% endif %}
+</div>
+{% endblock %}

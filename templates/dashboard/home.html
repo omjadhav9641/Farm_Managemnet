@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section"
+    style="background-image: url('{% static 'images/hero-farm.jpg' %}');">
+    <div class="hero-overlay"></div>
+    <div class="hero-content text-center">
+        <h1>Smart Agriculture Management System</h1>
+        <p>Monitor farms, analyze soil data, manage crops, and optimize resources efficiently.</p>
+        <div class="hero-buttons">
+            <a href="{% url 'farmers:profile' %}" class="btn btn-success btn-lg">My Farm</a>
+            <a href="{% url 'recommendations:home' %}" class="btn btn-info btn-lg">Get Recommendations</a>
+            <a href="{% url 'soil:list' %}" class="btn btn-outline-light btn-lg">Soil Insights</a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="container mt-5">
+    <div class="row text-center">
+
+        <div class="col-md-3 mb-4">
+            <div class="feature-card">
+                <img src="{% static 'images/farm.png' %}" alt="Farm">
+                <h5>Farm Management</h5>
+                <p>Manage farmer profiles and land details.</p>
+                <a href="{% url 'farmers:profile' %}" class="btn btn-sm btn-success">View</a>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="feature-card">
+                <img src="{% static 'images/soil.png' %}" alt="Soil">
+                <h5>Soil Analytics</h5>
+                <p>Track soil nutrients and health records.</p>
+                <a href="{% url 'soil:list' %}" class="btn btn-sm btn-primary">View</a>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="feature-card">
+                <img src="{% static 'images/crop.png' %}" alt="Crops">
+                <h5>Crops</h5>
+                <p>Explore crop catalog and planning tools.</p>
+                <a href="{% url 'crops:list' %}" class="btn btn-sm btn-success">View</a>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="feature-card">
+                <img src="{% static 'images/image.png' %}" alt="Inventory" onerror="this.onerror=null; this.src='{% static 'images/default.png' %}'">
+                <h5>Inventory</h5>
+                <p>Manage seeds, fertilizers, and stock.</p>
+                <a href="{% url 'inventory:list' %}" class="btn btn-sm btn-success">View</a>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="feature-card">
+                <i class="fas fa-brain fa-3x text-info mb-2"></i>
+                <h5>Smart Recommendations</h5>
+                <p>Get AI-powered crop and fertilizer suggestions.</p>
+                <a href="{% url 'recommendations:home' %}" class="btn btn-sm btn-info">Get Recommendations</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="container mt-5">
+    <div class="row text-center stats-section">
+        <div class="col-md-3">
+            <h2>12</h2>
+            <p>Registered Farms</p>
+        </div>
+        <div class="col-md-3">
+            <h2>48</h2>
+            <p>Crops Managed</p>
+        </div>
+        <div class="col-md-3">
+            <h2>320</h2>
+            <p>Soil Records</p>
+        </div>
+        <div class="col-md-3">
+            <h2>95%</h2>
+            <p>System Accuracy</p>
+        </div>
+    </div>
+</section>
+
+<!-- ACTIONS -->
+<section class="container mt-5 mb-5">
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+            <div class="action-card">
+                <h5>Recommendations</h5>
+                <p>AI-powered fertilizer and crop recommendations.</p>
+                <a href="{% url 'recommendations:fertilizer_list' %}" class="btn btn-success">Fertilizers</a>
+                <a href="{% url 'recommendations:crop_list' %}" class="btn btn-secondary ms-2">Crops</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="action-card">
+                <h5>Orders</h5>
+                <p>Track and manage your agricultural orders.</p>
+                <a href="{% url 'orders:list' %}" class="btn btn-primary">My Orders</a>
+                <a href="{% url 'orders:create' %}" class="btn btn-warning ms-2">New Order</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2026 Smart Agriculture Management System</p>
+    <p>Built with Django • MySQL • Machine Learning</p>
+</footer>
+
+{% endblock %}
